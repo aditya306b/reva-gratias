@@ -18,7 +18,7 @@ export function StickyCta() {
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  if (pathname === "/contact") return null;
+  if (pathname.replace(/\/$/, "") === "/contact") return null;
   return (
     <div className={`fixed inset-x-3 bottom-3 z-30 lg:hidden transition duration-300 ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"}`} aria-hidden={!show}>
       <Link href="/contact" tabIndex={show ? 0 : -1} className="flex items-center justify-between rounded-full bg-primary px-5 py-3.5 text-sm font-semibold text-on-primary shadow-[var(--shadow)]">

@@ -3,6 +3,8 @@ import { site } from "@/data/site";
 import { services } from "@/data/services";
 import { posts } from "@/data/posts";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const fixed = ["", "/about", "/services", "/work", "/insights", "/contact", "/tools/roi-calculator", "/privacy", "/terms"];
   return [

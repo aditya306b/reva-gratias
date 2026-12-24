@@ -37,3 +37,8 @@ With the site running (`pnpm start -p 3200`): `node e2e/run.mjs http://127.0.0.1
 
 ## Redesign (24 Dec 2026)
 "Pine and Lime" palette (no beige), Bricolage Grotesque display type, dark hero stage, market ticker, services bento, Compass guide, process rail, Impact Replay and a mobile booking bar. Every component and the reasoning behind it is in [DESIGN_GUIDE.md](DESIGN_GUIDE.md).
+
+## GitHub Pages
+
+The site deploys to https://aditya306b.github.io/reva-gratias/ on every push to `main` (`.github/workflows/pages.yml`).
+The Pages build is a static export (`PAGES=1`, base path `/reva-gratias`). It drops the server-only `/api/contact` route, so on Pages the contact form opens the visitor's mail app (`NEXT_PUBLIC_STATIC=1`). The normal `pnpm build` and `pnpm start` keep the API route.

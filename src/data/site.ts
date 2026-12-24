@@ -4,7 +4,7 @@ export const site = {
   tagline: "The corporate & commercial estate boutique",
   description:
     "Reva Gratias is a boutique advisory for corporate and commercial estate: management consulting, real estate advisory, growth strategy, executive coaching and investment consulting under one roof.",
-  url: "https://www.revagratias.example",
+  url: globalThis.process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.revagratias.example",
   email: "hello@revagratias.example",
   phone: "+91 22 4000 1200",
   founded: 2014,

@@ -24,6 +24,12 @@ export function ContactForm() {
       return;
     }
     if (data.website) return setStatus("done"); // honeypot
+    if (process.env.NEXT_PUBLIC_STATIC === "1") {
+      // Static hosting (GitHub Pages) has no server: open the visitor's mail app instead.
+      const body = `${data.message}\n\n${data.name}${data.company ? `, ${data.company}` : ""}\n${data.email}`;
+      window.location.href = `mailto:hello@revagratias.example?subject=${encodeURIComponent(`${data.topic ?? "Enquiry"} - ${data.name}`)}&body=${encodeURIComponent(body)}`;
+      return setStatus("done");
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
